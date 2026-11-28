@@ -29,16 +29,17 @@ num_replicas: 11            # 11 corridas que solo cambian la semilla de busqued
 method: "SS"
 
 # Hiperparámetros de Scatter Search
+# Mejor resultado de Optuna en WDBC (results/wdbc/optuna_ss/best_ss_params.yaml, 51 trials, 2026-11-01)
 SS:
-  refset_size: 10
+  refset_size: 6
   refset_quality_ratio: 0.69
-  diversification_size: 75
-  ts_tenure: 13
-  ts_max_iter: 15
-  ts_max_no_improve: 25
-  max_iter: 100
+  diversification_size: 175
+  ts_tenure: 8
+  ts_max_iter: 35
+  ts_max_no_improve: 15
+  max_iter: 60
   max_evals: 10000
-  max_no_improve: 5
+  max_no_improve: 40
   min_diversity: null
 
 # Salida

@@ -30,14 +30,15 @@ num_replicas: 11            # 11 corridas que solo cambian la semilla de busqued
 method: "GLS"
 
 # Hiperparámetros GLS
+# Mejor resultado de Optuna en WDBC (results/wdbc/optuna_gls/best_gls_params.yaml, 51 trials, 2026-11-01)
 GLS:
   alpha: 0.95
-  lambda: 0.02
-  max_iter: 1800
+  lambda: 0.03
+  max_iter: 500
   max_evals: 50000
-  max_no_improve: 175
+  max_no_improve: 200
   ls_max_neighbors: 175
-  ls_max_iters: 11
+  ls_max_iters: 13
 
 # Baseline
 baselines:

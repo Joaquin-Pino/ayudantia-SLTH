@@ -735,6 +735,10 @@ def run_ga_tabu_nsga2_experiment(model,
             population.extend(improved_front)
         
         # 9. Reemplazo elitista: combinar población actual + offspring
+        
+        # Si el presupuesto se agotó a mitad de la evaluación (paso 7), quedan hijos
+        # sin evaluar (f1=None) que romperían el ordenamiento/crowding: se descartan.
+        offspring = [c for c in offspring if c.f1 is not None]
         combined = population + offspring
         
         # Re-ordenar con dominancia de Pareto

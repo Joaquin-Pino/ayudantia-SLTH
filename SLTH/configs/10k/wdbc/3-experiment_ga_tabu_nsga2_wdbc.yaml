@@ -31,23 +31,25 @@ method: "GA_TABU_NSGA2"
 # ========================================
 # MÉTODO: GUIDED LOCAL SEARCH (GA + Tabu Search + NSGA-II)
 # ========================================
+# Mejor resultado de Optuna en WDBC, ya con el fix del crash de GA
+# (results/wdbc/optuna_ga_tabu_nsga2/best_ga_tabu_nsga2_params.yaml, 51 trials, 2026-11-08)
 GA_TABU_NSGA2:
   # Parámetros del Algoritmo Genético
-  pop_size: 50
-  max_generations: 75
-  mutation_rate: 0.01497
-  crossover_rate: 0.78095
+  pop_size: 20
+  max_generations: 150
+  mutation_rate: 0.03423
+  crossover_rate: 0.87776
   tournament_size: 4
-  
+
   # Rango de sparsity (multiobjetivo)
   min_sparsity: 0.1
   max_sparsity: 0.9
-  
+
   # Parámetros de Tabu Search
-  tabu_tenure: 5
-  tabu_max_iter: 45
-  tabu_max_no_improve: 20
-  apply_tabu_every: 5
+  tabu_tenure: 3
+  tabu_max_iter: 25
+  tabu_max_no_improve: 10
+  apply_tabu_every: 20
   
   # Límites globales
   max_evals: 10000
